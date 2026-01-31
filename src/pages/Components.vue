@@ -6,6 +6,49 @@
         <p>完整的设计系统组件库和使用指南</p>
       </div>
 
+      <section class="component-section">
+        <h2>甘特图 GanttChart</h2>
+        <div class="gantt-demo">
+          <GanttChart
+            :tasks="ganttTasks"
+            :item-height="40"
+            @task-change="handleTaskChange"
+            @task-drag-end="handleTaskDragEnd"
+          />
+        </div>
+        <div class="code-example">
+          <pre><code>&lt;template&gt;
+  &lt;GanttChart
+    :tasks="tasks"
+    :item-height="40"
+    @task-change="handleTaskChange"
+  /&gt;
+&lt;/template&gt;
+
+&lt;script setup&gt;
+import { ref } from 'vue'
+import GanttChart from './components/GanttChart.vue'
+
+const tasks = ref([
+  {
+    id: 1,
+    name: '项目规划',
+    startDate: new Date(2024, 0, 1),
+    endDate: new Date(2024, 0, 15),
+    progress: 1
+  },
+  {
+    id: 2,
+    name: 'UI设计',
+    startDate: new Date(2024, 0, 10),
+    endDate: new Date(2024, 0, 25),
+    progress: 0.6
+  }
+])
+&lt;/script&gt;</code></pre>
+        </div>
+      </section>
+
       <!-- 按钮组件 -->
       <section class="component-section">
         <h2>按钮 Buttons</h2>
@@ -133,6 +176,78 @@
     </div>
   </div>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+import GanttChart from '../components/GanttChart.vue'
+
+const ganttTasks = ref([
+  {
+    id: 1,
+    name: '项目规划阶段',
+    startDate: new Date(2024, 0, 1),
+    endDate: new Date(2024, 0, 15),
+    progress: 1
+  },
+  {
+    id: 2,
+    name: '需求分析',
+    startDate: new Date(2024, 0, 5),
+    endDate: new Date(2024, 0, 20),
+    progress: 1
+  },
+  {
+    id: 3,
+    name: 'UI设计稿',
+    startDate: new Date(2024, 0, 15),
+    endDate: new Date(2024, 0, 28),
+    progress: 0.8
+  },
+  {
+    id: 4,
+    name: '前端开发',
+    startDate: new Date(2024, 1, 1),
+    endDate: new Date(2024, 1, 20),
+    progress: 0.4
+  },
+  {
+    id: 5,
+    name: '后端API开发',
+    startDate: new Date(2024, 1, 5),
+    endDate: new Date(2024, 1, 25),
+    progress: 0.3
+  },
+  {
+    id: 6,
+    name: '集成测试',
+    startDate: new Date(2024, 2, 1),
+    endDate: new Date(2024, 2, 15),
+    progress: 0
+  },
+  {
+    id: 7,
+    name: '用户验收',
+    startDate: new Date(2024, 2, 10),
+    endDate: new Date(2024, 2, 25),
+    progress: 0
+  },
+  {
+    id: 8,
+    name: '项目上线',
+    startDate: new Date(2024, 2, 26),
+    endDate: new Date(2024, 3, 5),
+    progress: 0
+  }
+])
+
+const handleTaskChange = (task) => {
+  console.log('任务变更:', task.name, task.startDate, task.endDate)
+}
+
+const handleTaskDragEnd = (task, startDate, endDate) => {
+  console.log('拖拽结束:', task.name, startDate, endDate)
+}
+</script>
 
 <style scoped>
 .components-page {
@@ -268,5 +383,10 @@
   .demo-group {
     flex-direction: column;
   }
+}
+
+.gantt-demo {
+  height: 500px;
+  margin-bottom: var(--space-xl);
 }
 </style>
